@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prototipo - Estación Meteorológica Comunitaria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Estación Meteorológica Comunitaria</h1>
+      <p class="subtitle">Consulta preventiva de apoyo · La Paz, Bolivia</p>
+    </div>
+    <div class="scenario-controls">
+      <label for="scenarioSelect">Simular lectura:</label>
+      <select id="scenarioSelect">
+        <option value="normal">Lectura válida (estable)</option>
+        <option value="lluvia">Presión baja (&lt; 635 hPa)</option>
+        <option value="anomala">Lectura anómala (NaN / fuera de rango)</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Navegación de pantallas">
+    <button class="tab-btn active" data-screen="screen-1">1. Estado general</button>
+    <button class="tab-btn" data-screen="screen-2">2. Detalle y validación</button>
+    <button class="tab-btn" data-screen="screen-3">3. Reglas y alcance</button>
+  </nav>
+
+  <main class="container">
+    <!-- PANTALLA 1 -->
+    <section id="screen-1" class="screen active">
+      <div class="card status-card" id="statusBanner">
+        <span class="badge" id="statusBadge">Estable</span>
+        <h2 id="conditionTitle">Condiciones estables</h2>
+        <p id="conditionAdvice">Jornada apta para actividades habituales. Llevar abrigo ligero en mañana y noche por la altitud.</p>
+        <p class="meta" id="lastUpdate">Última actualización: --/--/---- --:--</p>
+      </div>
+
+      <div class="grid-metrics" id="cardsGrid"></div>
+
+      <div class="actions">
+        <button id="goDetailBtn" class="btn primary">Revisar detalle y validación →</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2 -->
+    <section id="screen-2" class="screen">
+      <div class="card">
+        <h2>Detalle de variables y control de calidad</h2>
+        <p class="help-text">Se validan rangos físicos básicos antes de mostrar o recomendar un aviso para evitar lecturas engañosas.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Valor</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="detailTableBody"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button id="copySummaryBtn" class="btn secondary">Copiar mensaje preventivo</button>
+          <span id="copyFeedback" class="feedback" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3 -->
+    <section id="screen-3" class="screen">
+      <div class="card">
+        <h2>Reglas heurísticas y alcance del prototipo</h2>
+        <ul class="rules-list">
+          <li><strong>Presión &lt; 635 hPa:</strong> Indica posible inestabilidad atmosférica o probabilidad de lluvia.</li>
+          <li><strong>Humedad &gt; 80 % y luminosidad ADC &lt; 1500:</strong> Sugiere neblina matutina o nubosidad; circular con precaución.</li>
+          <li><strong>Presión &gt; 645 hPa:</strong> Asociada a mayor estabilidad relativa en el rango de referencia.</li>
+        </ul>
+        <div class="notice">
+          <strong>Alcance y límite:</strong> Este prototipo apoya la consulta y difusión preventiva comunitaria; no reemplaza reportes oficiales ni predice deslizamientos o inundaciones.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
